@@ -5,6 +5,7 @@ next-env.d.ts
 /dist/
 .vinext/
 .cloudflare/
+CLAUDE.md
 
 # wrangler files
 .wrangler

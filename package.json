@@ -19,9 +19,11 @@
 		"@vitejs/plugin-react": "latest",
 		"@vitejs/plugin-rsc": "latest",
 		"cf": "^1.1.0",
+		"husky": "^9.1.7",
 		"tailwindcss": "latest",
 		"typescript": "latest",
-		"vite": "^8"
+		"vite": "^8",
+		"vitest": "^5.1.2"
 	},
 	"type": "module",
 	"scripts": {
@@ -30,6 +32,8 @@
 		"start": "vite preview",
 		"deploy": "vinext-cloudflare deploy",
 		"preview": "npm run build && npm run start --",
-		"cf-typegen": "cf workers types"
+		"cf-typegen": "cf workers types",
+		"prepare": "husky",
+		"test": "vitest run --passWithNoTests"
 	}
 }
