@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Design reference for the site template (Wildlife of Africa theme). Open in a browser; photos are in ./img. Fonts load from Google Fonts. Forms are front-end only. Photos: Wikimedia Commons, CC BY-SA, credited in the footer. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wildlife of Africa site</title>
+<meta name="claude:search" content="A one-page community website template for an African wildlife Instagram page. It opens on a full-screen slowly zooming, cross-fading wildlife photos and a sliding strip of photos, then a white page with soft yellow glows: about, featured photos, a likeable gallery and a swipeable set of forms to upload photos, send a message or ask about advertising. Like a safari magazine landing page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Kaushan+Script&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#15100a);--card:light-dark(#ffffff,#1d160d);--ink:light-dark(#2b1a0b,#f6ecd6);--muted:light-dark(#6b5a48,#c9b89c);
+--line:light-dark(#f1e6c8,#3a2e1e);--tint:light-dark(#fcf2d2,#2a2112);--glow:light-dark(rgba(249,222,134,.6),rgba(232,185,49,.16));
+--gold:#e8b931;--goldtext:light-dark(#8a5d0a,#f2c94c);--onGold:#2b1a0b;
+--head:'Fraunces',Georgia,serif;--body:'Nunito Sans',system-ui,sans-serif;--max:1240px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--body);overflow-x:clip}
+img{max-width:100%}
+a{color:inherit}
+button,input,textarea,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.wrap{max-width:var(--max);margin:0 auto;padding-inline:max(5vw,16px)}
+h1,h2,h3{font-family:var(--head);font-weight:900;margin:0;line-height:1.02;letter-spacing:-.02em}
+h2{font-size:clamp(36px,5.6vw,64px);max-width:16ch}
+h3{font-size:clamp(22px,2.4vw,28px);font-weight:700}
+p{margin:0}
+.lead{font-size:clamp(17px,1.6vw,19px);color:var(--muted);max-width:60ch;font-weight:600}
+.eb{display:flex;align-items:center;gap:12px;font-weight:800;font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:var(--goldtext);margin-bottom:18px}
+.eb::before{content:"";width:40px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--goldtext),var(--gold))}
+.btn{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 24px;border-radius:999px;border:0;font-weight:800;font-size:16px;text-decoration:none;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px)}
+.gold{background:var(--gold);color:var(--onGold);box-shadow:0 8px 22px rgba(232,185,49,.35)}
+.ghost{background:rgba(255,255,255,.12);color:#fff;border:1.5px solid rgba(255,255,255,.6)}
+.line{background:transparent;color:var(--ink);border:1.5px solid color-mix(in srgb,var(--ink) 22%,transparent)}
+.dark{background:#2b1a0b;color:#fff}
+.btn svg{width:18px;height:18px}
+.card{background:radial-gradient(circle at 100% 100%,var(--glow),transparent 45%),var(--card);border:1px solid var(--line);border-radius:28px;box-shadow:0 12px 34px rgba(140,100,20,.08)}
+section{position:relative}
+.band{padding-block:clamp(64px,9vw,120px)}
+
+/* NAV */
+nav{position:fixed;z-index:20;top:16px;left:50%;transform:translateX(-50%);width:min(calc(100% - 24px),1240px);display:flex;align-items:center;gap:20px;padding:10px 12px 10px 14px;border-radius:999px;background:rgba(30,18,8,.35);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);color:#fff;transition:background .3s,color .3s,box-shadow .3s}
+nav.solid{background:color-mix(in srgb,var(--card) 92%,transparent);color:var(--ink);border-color:var(--line);box-shadow:0 10px 30px rgba(120,80,10,.12)}
+.logo{text-decoration:none;font-family:'Kaushan Script',cursive;font-weight:400;font-size:30px;line-height:1;white-space:nowrap;padding:4px 8px 6px;text-shadow:0 2px 12px rgba(0,0,0,.25)}nav.solid .logo{text-shadow:none}
+.links{display:flex;gap:26px;margin-inline:auto;font-weight:800;font-size:15px}
+.links a{text-decoration:none;opacity:.92}.links a:hover{opacity:1;text-decoration:underline;text-underline-offset:6px}
+.navend{display:flex;align-items:center;gap:10px}
+.icon{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:none;border:0;cursor:pointer;color:inherit}
+.icon svg{width:22px;height:22px}
+#menu{display:none}
+@media(max-width:860px){.links{display:none;position:absolute;top:calc(100% + 8px);left:0;right:0;flex-direction:column;gap:0;padding:8px;border-radius:24px;background:var(--card);color:var(--ink);border:1px solid var(--line);box-shadow:0 14px 34px rgba(0,0,0,.18)}
+ .links a{padding:12px 16px}nav.open .links{display:flex}#menu{display:grid}.logo{font-size:25px}.navend .ig{display:none}#signin{padding:10px 16px;min-height:44px;font-size:14px}}
+@media(max-width:400px){.logo{font-size:21px;padding-inline:4px}nav{gap:8px}#signin{padding:10px 12px}#signin svg{display:none}}
+
+/* HERO */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;overflow:hidden;background:#3a2442}
+.bg{position:absolute;inset:0;overflow:hidden}.bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;animation:kb 24s linear infinite}.bg img:nth-child(2){animation-delay:-16s}.bg img:nth-child(3){animation-delay:-8s}
+@keyframes kb{0%{opacity:0;transform:scale(1.06)}6%{opacity:1}33%{opacity:1}42%{opacity:0;transform:scale(1.18) translateX(-2%)}100%{opacity:0;transform:scale(1.18)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,10,4,.45),transparent 26%,transparent 46%,rgba(20,10,4,.82));pointer-events:none}
+.hero .wrap{position:relative;z-index:2;width:100%;padding-top:120px;padding-bottom:clamp(20px,4vh,40px)}
+.tag{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.16);font-weight:700;font-size:14px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.tag i{width:8px;height:8px;border-radius:50%;background:var(--gold)}
+.hero h1{font-size:clamp(48px,9vw,120px);line-height:.94;margin:18px 0 18px;max-width:11ch;text-shadow:0 4px 30px rgba(0,0,0,.25)}
+.hero .sub{font-size:clamp(17px,1.7vw,20px);max-width:46ch;opacity:.92;font-weight:600}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.strip{position:relative;z-index:2;margin-top:clamp(22px,4vh,40px);overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);padding-bottom:clamp(20px,4vh,36px)}
+.track{display:flex;gap:16px;width:max-content;animation:slide 70s linear infinite}
+.strip:hover .track{animation-play-state:paused}
+.shot{position:relative;flex:none;width:clamp(150px,18vw,260px);aspect-ratio:3/2;border-radius:20px;overflow:hidden;border:1.5px solid rgba(255,255,255,.35);margin:0}
+.shot img{width:100%;height:100%;object-fit:cover;display:block}
+.shot figcaption{position:absolute;left:12px;right:12px;bottom:10px;font-size:13px;font-weight:700;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* ABOUT */
+.about{background:radial-gradient(60% 70% at 100% 0,var(--glow),transparent 70%),var(--bg)}
+.about .lead{margin-top:22px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:22px;font-weight:700;font-size:15px}
+.pill{padding:7px 14px;border-radius:999px;background:var(--tint);color:var(--goldtext);font-weight:800}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:48px}
+.step{padding:clamp(24px,3vw,36px)}
+.num{width:56px;height:56px;border-radius:16px;background:var(--tint);display:grid;place-items:center;font-weight:800;margin-bottom:22px}
+.step h3{margin-bottom:10px}
+.step p{color:var(--muted);font-weight:600}
+@media(max-width:860px){.steps{grid-template-columns:minmax(0,1fr)}}
+
+/* FEATURED */
+.featured{background:radial-gradient(50% 60% at 0 40%,var(--glow),transparent 70%),var(--bg)}
+.fgrid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:20px;margin-top:44px}
+.fcol{display:grid;gap:20px}
+.feat{position:relative;border-radius:28px;overflow:hidden;min-height:240px;color:#fff;margin:0}
+.feat.big{min-height:500px}
+.feat img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.feat::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(15,8,3,.78))}
+.feat figcaption{position:absolute;z-index:1;left:clamp(18px,3vw,32px);right:18px;bottom:clamp(18px,3vw,28px)}
+.badge{display:inline-block;padding:4px 10px;border-radius:999px;background:var(--gold);color:var(--onGold);font-size:13px;font-weight:800;margin-bottom:10px}
+.feat h3{font-size:clamp(22px,3vw,38px);font-weight:900}
+.feat p{opacity:.85;font-size:15px;margin-top:4px}
+@media(max-width:860px){.fgrid{grid-template-columns:minmax(0,1fr)}.feat.big{min-height:340px}.feat{min-height:220px}}
+
+/* GALLERY */
+.gallery{background:radial-gradient(45% 50% at 100% 60%,var(--glow),transparent 70%),var(--bg)}
+.ghead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px}
+.ghead .lead{margin-top:18px}
+.sort{display:flex;align-items:center;gap:8px;font-weight:700}
+select{min-height:44px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:16px;font-weight:700}
+.filters{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 8px;margin-top:28px;scrollbar-width:none}
+.filters button{flex:none;min-height:44px;padding:8px 18px;border-radius:999px;border:0;background:var(--tint);font-weight:700;cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:20px}
+.g{overflow:hidden;border-radius:22px}
+.g .ph{aspect-ratio:4/3.4;display:block}
+.g .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.meta{padding:14px 16px 16px}
+.meta b{display:block;font-size:16px;line-height:1.3}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:4px;color:var(--muted);font-size:14px;font-weight:600}
+.row span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.like{display:inline-flex;align-items:center;gap:6px;min-height:44px;min-width:44px;padding:0 10px;margin-right:-10px;border:0;background:none;cursor:pointer;font-weight:800;color:var(--ink)}
+.like svg{width:20px;height:20px;fill:none;stroke:var(--goldtext);stroke-width:2;transition:transform .2s}
+.like[aria-pressed=true] svg{fill:#e0533d;stroke:#e0533d;transform:scale(1.15)}
+.note{font-size:14px;color:var(--muted);margin-top:16px}
+.more{display:flex;justify-content:center;margin-top:28px}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.meta{padding:10px 12px 12px}.meta b{font-size:14px}}
+
+/* INVOLVED */
+.involved{background:linear-gradient(180deg,var(--bg),var(--tint) 50%,var(--bg))}
+.involved .head{text-align:center;display:flex;flex-direction:column;align-items:center}
+.involved h2{max-width:18ch}
+.involved .eb::after{content:"";width:40px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--gold),var(--goldtext))}
+.involved .lead{margin-top:18px}
+.tabs{display:inline-flex;gap:4px;padding:5px;border-radius:999px;background:var(--card);border:1px solid var(--line);margin-top:30px;box-shadow:0 10px 30px rgba(140,100,20,.08)}
+.tabs button{min-height:44px;padding:8px 18px;border-radius:999px;border:0;background:none;font-weight:800;color:var(--muted);cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--gold);color:var(--onGold)}
+.carousel{position:relative;margin-top:30px}
+.slides{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px calc((100% - min(620px,90%))/2) 24px;scrollbar-width:none}
+.slides::-webkit-scrollbar{display:none}
+.slide{flex:0 0 min(620px,90%);scroll-snap-align:center;padding:clamp(20px,3vw,34px);transition:opacity .3s;opacity:.45}
+.slide.on{opacity:1}
+.arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:52px;height:52px;border-radius:50%;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;cursor:pointer;box-shadow:0 10px 30px rgba(140,100,20,.12)}
+.arrow svg{width:22px;height:22px}
+#prev{left:max(1vw,8px)}#next{right:max(1vw,8px)}
+.dots{display:flex;justify-content:center;gap:8px;margin-top:6px}
+.dots button{width:12px;height:12px;padding:0;border-radius:6px;border:0;background:color-mix(in srgb,var(--goldtext) 25%,transparent);cursor:pointer;transition:width .3s}
+.dots button[aria-current=true]{width:30px;background:var(--gold)}
+.dots{min-height:44px;align-items:center}
+.ftitle{display:flex;gap:14px;align-items:center;margin-bottom:20px}
+.ftitle .ico{flex:none;width:52px;height:52px;border-radius:16px;background:var(--tint);display:grid;place-items:center}
+.ftitle .ico svg{width:22px;height:22px}
+.ftitle p{color:var(--muted);font-size:15px;font-weight:600}
+form{display:grid;gap:16px}
+label{display:grid;gap:6px;font-size:14px;font-weight:700;color:var(--muted)}
+input,textarea,select.f{width:100%;min-height:48px;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--card);font-size:16px;color:var(--ink)}
+textarea{min-height:96px;resize:vertical}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:560px){.two{grid-template-columns:minmax(0,1fr)}.arrow{display:none}}
+.seg{display:grid;grid-template-columns:1fr 1fr;padding:4px;border-radius:999px;background:var(--tint)}
+.seg button{min-height:44px;border:0;border-radius:999px;background:none;font-weight:800;color:var(--muted);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
+.seg button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 4px 14px rgba(140,100,20,.12)}
+.gmark{width:20px;height:20px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-size:12px;font-weight:900;color:#4285f4;background:#fff}
+.me{display:flex;align-items:center;gap:10px;padding:12px;border-radius:16px;border:1px solid var(--line);background:color-mix(in srgb,var(--tint) 50%,var(--card))}
+.av{flex:none;width:36px;height:36px;border-radius:50%;background:#5e6b3a;color:#fff;display:grid;place-items:center;font-weight:800;font-size:13px}
+.me div{flex:1}.me b{display:block;font-size:15px;color:var(--ink)}.me small{font-size:13px;color:var(--muted)}
+.me button{border:0;background:none;color:var(--goldtext);font-weight:800;cursor:pointer;min-height:44px}
+.uploads{display:none;border-radius:16px;border:1px solid var(--line);padding:6px 14px;font-size:15px}
+.uploads.open{display:block}
+.uploads li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.uploads li:last-child{border:0}
+.uploads ul{list-style:none;margin:0;padding:0}
+.st{font-size:13px;font-weight:800;padding:2px 10px;border-radius:999px;background:var(--tint);color:var(--goldtext)}
+.drop{display:grid;justify-items:center;gap:6px;text-align:center;padding:24px;border-radius:18px;border:1.5px dashed color-mix(in srgb,var(--goldtext) 55%,transparent);background:color-mix(in srgb,var(--tint) 55%,transparent);cursor:pointer;color:var(--ink)}
+.drop.over{background:var(--tint)}
+.drop svg{width:30px;height:30px;color:var(--goldtext)}
+.drop b{font-size:16px}.drop small{color:var(--muted);font-size:13px;font-weight:600}
+.drop input{position:absolute;width:1px;height:1px;opacity:0}
+.thumbs{display:flex;flex-wrap:wrap;gap:8px}
+.thumbs img,.thumbs video{width:58px;height:58px;object-fit:cover;border-radius:10px}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:15px;color:var(--ink);font-weight:600}
+.consent input{width:22px;height:22px;min-height:0;flex:none;margin-top:2px;accent-color:#2b1a0b}
+.small{font-size:13px;color:var(--muted);text-align:center;font-weight:600}
+.done{display:none;padding:14px;border-radius:14px;background:var(--tint);font-weight:700;text-align:center}
+.done.show{display:block}
+[hidden]{display:none!important}
+
+/* FOLLOW + FOOTER */
+.follow{padding-block:clamp(24px,5vw,56px)}
+.fbox{display:flex;flex-wrap:wrap;align-items:center;gap:22px;padding:clamp(24px,4vw,44px);border-radius:32px;background:radial-gradient(circle at 10% 10%,rgba(255,255,255,.55),transparent 45%),linear-gradient(120deg,#fbe7a1,#e8b931);color:#2b1a0b}
+.fbox .igb{width:64px;height:64px;border-radius:18px;background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fdf497 5%,#fd5949 45%,#d6249f 60%,#285aeb 90%);color:#fff;display:grid;place-items:center;box-shadow:0 8px 20px rgba(214,36,159,.3)}
+.fbox .igb svg{width:34px;height:34px}
+.fbox h2{font-size:clamp(26px,3.6vw,40px);max-width:none}
+.fbox p{font-weight:700;opacity:.8}
+.fbox .txt{flex:1 1 280px}
+footer{border-top:1px solid var(--line);padding-block:26px;font-size:14px;color:var(--muted);font-weight:600}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between}
+footer nav{all:unset;display:flex;gap:20px;flex-wrap:wrap}
+.credits{flex-basis:100%;font-size:13px}.credits summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}.credits ul{margin:6px 0 0;padding-left:18px;columns:2 320px}.credits li{break-inside:avoid;margin-bottom:4px}
+footer a{text-decoration:none}footer a:hover{text-decoration:underline}
+
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.strip{overflow-x:auto}.bg img:first-child{opacity:1}}
+</style>
+</head>
+<body>
+
+<nav id="nav" aria-label="Main">
+ <a class="logo" href="#top" aria-label="Wildlife of Africa, back to top">Wildlife of Africa</a>
+ <div class="links" id="links">
+  <a href="#about">About</a><a href="#featured">Featured</a><a href="#gallery">Gallery</a><a href="#involved">Get involved</a>
+ </div>
+ <div class="navend">
+  <a class="icon ig" href="https://www.instagram.com/wildlife_of_africa/" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+  <a class="btn gold" id="signin" href="#involved"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></svg>Sign in</a>
+  <button class="icon" id="menu" aria-label="Menu" aria-expanded="false" aria-controls="links"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+ </div>
+</nav>
+
+<header class="hero" id="top">
+ <div class="bg" aria-hidden="true"><img src="img/hero2.jpg" alt=""><img src="img/hero3.jpg" alt=""><img src="img/f1.jpg" alt=""></div>
+ <div class="wrap">
+  <span class="tag"><i></i>Tag @wildlife_of_africa to get featured</span>
+  <h1>Africa’s wild side, shot by you.</h1>
+  <p class="sub">Lions, leopards, wild dogs and everything in between. Share your sightings and we’ll feature the best on our Instagram.</p>
+  <div class="cta">
+   <a class="btn gold" href="#involved"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>Share your sighting</a>
+   <a class="btn ghost" href="#gallery">View gallery</a>
+  </div>
+ </div>
+ <div class="strip" aria-label="Recent sightings"><div class="track" id="track"></div></div>
+</header>
+
+<main>
+<section class="about band" id="about">
+ <div class="wrap">
+  <div class="eb">About us</div>
+  <h2>Passionate about all African wildlife.</h2>
+  <p class="lead">We’re a community page celebrating Africa’s animals and the people who photograph them. Send us your best sightings from the bush, the coast and everywhere in between, and we’ll share our favourites with our 5,000+ followers.</p>
+  <div class="chips"><span class="pill">#Wildlife_of_Africa</span><span>Fish lover too</span></div>
+  <div class="steps">
+   <article class="card step"><div class="num">01</div><h3>Share</h3><p>Upload photos or videos with a few details. Sign in with Google to save them, or continue as a guest.</p></article>
+   <article class="card step"><div class="num">02</div><h3>We review</h3><p>Our team checks every upload and makes sure you’re credited properly before anything goes live.</p></article>
+   <article class="card step"><div class="num">03</div><h3>Get featured</h3><p>The best go into the gallery and onto our Instagram. Likes help the favourites rise.</p></article>
+  </div>
+ </div>
+</section>
+
+<section class="featured band" id="featured">
+ <div class="wrap">
+  <div class="eb">Featured</div>
+  <h2>Picked by our team this week.</h2>
+  <div class="fgrid" id="fgrid"></div>
+ </div>
+</section>
+
+<section class="gallery band" id="gallery">
+ <div class="wrap">
+  <div class="ghead">
+   <div><div class="eb">Gallery</div><h2>Community sightings.</h2><p class="lead">Every photo here was shared by someone like you. Tap the heart on your favourites, and liked photos move up.</p></div>
+   <label class="sort" for="sortby">Sort <select id="sortby"><option value="likes">Most liked</option><option value="new">Newest</option></select></label>
+  </div>
+  <div class="filters" id="filters" role="group" aria-label="Filter by animal"></div>
+  <div class="grid" id="grid"></div>
+  <p class="note">Sample photos from Wikimedia Commons (credits at the bottom of the page). Real approved uploads replace them.</p>
+  <div class="more"><button class="btn line" id="more" type="button">Load more</button></div>
+ </div>
+</section>
+
+<section class="involved band" id="involved">
+ <div class="wrap head">
+  <div class="eb">Get involved</div>
+  <h2>Share, say hello, or promote your business.</h2>
+  <p class="lead">Swipe through the cards. Uploads get a quick review before they go live.</p>
+  <div class="tabs" role="tablist" id="tabs">
+   <button role="tab" aria-selected="true" data-i="0">Share photos</button><button role="tab" aria-selected="false" data-i="1">Contact us</button><button role="tab" aria-selected="false" data-i="2">Advertise</button>
+  </div>
+ </div>
+ <div class="carousel">
+  <button class="arrow" id="prev" aria-label="Previous card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+  <div class="slides" id="slides" tabindex="0" aria-label="Forms">
+
+   <article class="card slide on" aria-label="Share photos and videos">
+    <div class="ftitle"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg></div><div><h3>Share your photos or videos</h3><p>Get credited on the site and on Instagram.</p></div></div>
+    <form id="up" novalidate>
+     <div class="seg"><button type="button" id="mG" aria-pressed="true"><span class="gmark">G</span>Google account</button><button type="button" id="mU" aria-pressed="false">Continue as guest</button></div>
+     <div class="me" id="me"><span class="av">TM</span><div><b>Signed in as Thandi M.</b><small>Your details are filled in from your profile</small></div><button type="button" id="myup" aria-expanded="false">My uploads (3)</button></div>
+     <div class="uploads" id="uploads"><ul><li>Lioness at golden hour <span class="st">Featured</span></li><li>Hornbill at Satara <span class="st">Approved</span></li><li>Hippo yawn <span class="st">Waiting for review</span></li></ul></div>
+     <label class="drop" id="drop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg><b>Drag photos or videos here, or browse</b><small>JPG, PNG or MP4, up to 50 MB each</small><input type="file" id="files" accept="image/*,video/*" multiple></label>
+     <div class="thumbs" id="thumbs"></div>
+     <div class="two"><label>Your name<input id="nm" value="Thandi Mokoena" autocomplete="name"></label><label>Instagram handle (optional)<input id="handle" value="@thandi.wild" placeholder="@yourname"></label></div>
+     <label id="emailWrap" hidden>Email (so we can tell you when it’s live)<input id="mail" type="email" placeholder="you@example.com" autocomplete="email"></label>
+     <label>Where was this taken?<input id="where" placeholder="e.g. Kruger National Park"></label>
+     <label>Caption<textarea id="cap" placeholder="What did you see? Tell us the story."></textarea></label>
+     <label class="consent"><input type="checkbox" id="ok">I took these photos or videos and give Wildlife of Africa permission to share them on this site and on Instagram, with credit to me.</label>
+     <button class="btn gold" type="submit">Submit for review</button>
+     <p class="done" id="upDone" role="status"></p>
+     <p class="small">Every upload is checked by our team before it appears in the gallery.</p>
+    </form>
+   </article>
+
+   <article class="card slide" aria-label="Contact us">
+    <div class="ftitle"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 4h16v12H5.2L4 17.2z"/></svg></div><div><h3>Send us a message</h3><p>Questions, ideas or feedback. We usually reply within a few days.</p></div></div>
+    <form id="ct" novalidate>
+     <div class="two"><label>Name<input id="cName" autocomplete="name"></label><label>Email<input id="cMail" type="email" autocomplete="email"></label></div>
+     <label>Message<textarea id="cMsg" placeholder="How can we help?"></textarea></label>
+     <button class="btn gold" type="submit">Send message</button>
+     <p class="done" id="ctDone" role="status"></p>
+    </form>
+   </article>
+
+   <article class="card slide" aria-label="Advertise with us">
+    <div class="ftitle"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 11l15-6v14L3 13zM7 13v5h3"/></svg></div><div><h3>Advertise with us</h3><p>Promote your lodge, tour, charter or gear to our audience.</p></div></div>
+    <form id="ad" novalidate>
+     <div class="two"><label>Business name<input id="aBiz"></label><label>Website or Instagram<input id="aWeb" placeholder="@yourbrand"></label></div>
+     <div class="two"><label>Email<input id="aMail" type="email" autocomplete="email"></label><label>What kind of business?<select class="f" id="aType"><option>Lodge or camp</option><option>Safari or tour operator</option><option>Fishing charter</option><option>Gear or clothing</option><option>Other</option></select></label></div>
+     <label>What would you like to promote?<textarea id="aMsg" placeholder="Tell us a bit about it"></textarea></label>
+     <button class="btn gold" type="submit">Send request</button>
+     <p class="done" id="adDone" role="status"></p>
+    </form>
+   </article>
+
+  </div>
+  <button class="arrow" id="next" aria-label="Next card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 18l6-6-6-6"/></svg></button>
+  <div class="dots" id="dots"><button aria-label="Card 1" aria-current="true"></button><button aria-label="Card 2"></button><button aria-label="Card 3"></button></div>
+ </div>
+</section>
+
+<section class="follow">
+ <div class="wrap">
+  <div class="fbox">
+   <div class="igb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></div>
+   <div class="txt"><h2>Follow @wildlife_of_africa</h2><p>Tag us in your posts for a chance to be featured.</p></div>
+   <a class="btn dark" href="https://www.instagram.com/wildlife_of_africa/">Open Instagram</a>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>© 2026 Wildlife of Africa</span><nav aria-label="Footer"><a href="#top">Privacy</a><a href="#top">Terms</a><a href="#top">Admin login</a></nav><details class="credits"><summary>Photo credits</summary><p>Sample photos from Wikimedia Commons, used under their Creative Commons licences.</p><ul><li>Cheetah at sunset: <a href="https://commons.wikimedia.org/wiki/File:Cheetah_at_Sunset.jpg">Arturo de Frias Marques</a>, CC BY-SA 4.0</li><li>Lioness at golden hour: <a href="https://commons.wikimedia.org/wiki/File:048_Lioness_during_golden_hour_of_the_morning_at_Queen_Elizabeth_National_Park_Photo_by_Giles_Laurent.jpg">Giles Laurent</a>, CC BY-SA 4.0</li><li>Lion family, Masai Mara: <a href="https://commons.wikimedia.org/wiki/File:Lions_Family_Portrait_Masai_Mara.jpg">Benh LIEU SONG</a>, CC BY-SA 3.0</li><li>Leopard in a tree: <a href="https://commons.wikimedia.org/wiki/File:Leopard_Tree_AdF.jpg">Arturo de Frias Marques</a>, CC BY-SA 4.0</li><li>Cheetah brothers: <a href="https://commons.wikimedia.org/wiki/File:Cheetah_Brothers_AdF.jpg">Arturo de Frias Marques</a>, CC BY-SA 4.0</li><li>Elephant drinking, Kruger: <a href="https://commons.wikimedia.org/wiki/File:African_bush_elephant_(Loxodonta_africana)_drinking_Kruger.jpg">Charles J. Sharp</a>, CC BY-SA 4.0</li><li>Giraffe portrait: <a href="https://commons.wikimedia.org/wiki/File:Giraffa_camelopardalis_head_(Profil).jpg">Stefan Krause, Germany</a>, CC BY-SA 3.0</li><li>Tree-climbing lions: <a href="https://commons.wikimedia.org/wiki/File:Tree-climbing_lions_(Panthera_leo).jpg">Charles J. Sharp</a>, CC BY-SA 4.0</li><li>Leopard on the move, Kruger: <a href="https://commons.wikimedia.org/wiki/File:Leopard_(Panthera_pardus_pardus)_Kruger.jpg">Charles J. Sharp</a>, CC BY-SA 4.0</li><li>Elephants on the run: <a href="https://commons.wikimedia.org/wiki/File:Elephant_running.jpg">Byrdyak</a>, CC BY-SA 4.0</li><li>Lion and cub, Etosha: <a href="https://commons.wikimedia.org/wiki/File:Lion_(Panthera_leo)_male_and_cub_Etosha.jpg">Charles J. Sharp</a>, CC BY-SA 4.0</li><li>Leopard on a termite mound, Tsavo: <a href="https://commons.wikimedia.org/wiki/File:Leopard_on_mount_in_Tsavo_East_National_Park.jpg">Byrdyak</a>, CC BY-SA 4.0</li><li>Cheetah after the chase: <a href="https://commons.wikimedia.org/wiki/File:Cheetah_(Acinonyx_jubatus)_female_after_chase.jpg">Charles J. Sharp</a>, CC BY-SA 4.0</li><li>Young leopard in a tree, Kruger: <a href="https://commons.wikimedia.org/wiki/File:Leopard_(Panthera_pardus_pardus)_young_female_Kruger_2.jpg">Charles J. Sharp</a>, CC BY-SA 4.0</li><li>Elephant and six-week-old calf: <a href="https://commons.wikimedia.org/wiki/File:African_bush_elephants_(Loxodonta_africana)_female_with_six-week-old_baby.jpg">Charles J. Sharp</a>, CC BY-SA 4.0</li><li>Cheetah cub: <a href="https://commons.wikimedia.org/wiki/File:Cheetah_(Acinonyx_jubatus)_cub.jpg">Charles J. Sharp</a>, CC BY-SA 4.0</li><li>Desert elephant dust bath: <a href="https://commons.wikimedia.org/wiki/File:Desert_elephant_(Loxodonta_africana)_spraying_sand.jpg">Charles J. Sharp</a>, CC BY-SA 4.0</li><li>Lion yawn, Kgalagadi: <a href="https://commons.wikimedia.org/wiki/File:Panthera_leo_yawn_(Kgalagadi,_2012).jpg">Yathin S Krishnappa</a>, CC BY-SA 3.0</li><li>Kalahari lion cub: <a href="https://commons.wikimedia.org/wiki/File:Kalahari_lion_(Panthera_leo)_male_cub_4_months.jpg">Charles J. Sharp</a>, CC BY-SA 4.0</li><li>Red-dusted elephant, Tsavo: <a href="https://commons.wikimedia.org/wiki/File:Red_elephant_in_dirt.jpg">Byrdyak</a>, CC BY-SA 4.0</li><li>Juvenile leopard, Serengeti: <a href="https://commons.wikimedia.org/wiki/File:001_Juvenile_leopard_in_the_Serengeti_National_Park_Photo_by_Giles_Laurent.jpg">Giles Laurent</a>, CC BY-SA 4.0</li><li>Cheetah stretch, Masai Mara: <a href="https://commons.wikimedia.org/wiki/File:Masai_Mara_National_Reserve_07_-_cheetah_(Acinonyx_jubatus).jpg">Thomas Fuhrmann</a>, CC BY-SA 4.0</li><li>Old lion, Chobe: <a href="https://commons.wikimedia.org/wiki/File:Lion_(Panthera_leo)_old_male_Chobe.jpg">Charles J. Sharp</a>, CC BY-SA 4.0</li></ul></details></div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const M={"hero1": "Yathin S Krishnappa", "hero2": "Arturo de Frias Marques", "hero3": "Giles Laurent", "s1": "Benh LIEU SONG", "s2": "Arturo de Frias Marques", "s3": "Arturo de Frias Marques", "s4": "Charles J. Sharp", "s5": "Stefan Krause, Germany", "s6": "Charles J. Sharp", "s7": "Charles J. Sharp", "s8": "Byrdyak", "f1": "Charles J. Sharp", "f2": "Byrdyak", "f3": "Charles J. Sharp", "g1": "Charles J. Sharp", "g2": "Charles J. Sharp", "g3": "Charles J. Sharp", "g4": "Charles J. Sharp", "g5": "Yathin S Krishnappa", "g6": "Charles J. Sharp", "g7": "Byrdyak", "g8": "Giles Laurent", "g9": "Thomas Fuhrmann", "g10": "Charles J. Sharp"};
+const img=(k,alt,lazy=1)=>`<img src="img/${k}.jpg" alt="${alt}"${lazy?' loading="lazy"':''} decoding="async">`;
+const items=[{"k": "g10", "t": "Old lion, Chobe", "c": "Lions", "l": 203, "d": 5, "i": 0}, {"k": "g1", "t": "Young leopard in a tree, Kruger", "c": "Leopards", "l": 188, "d": 1, "i": 1}, {"k": "g2", "t": "Elephant and six-week-old calf", "c": "Elephants", "l": 176, "d": 8, "i": 2}, {"k": "g3", "t": "Cheetah cub", "c": "Cheetahs", "l": 169, "d": 3, "i": 3}, {"k": "s5", "t": "Giraffe portrait", "c": "Giraffes", "l": 151, "d": 10, "i": 4}, {"k": "g5", "t": "Lion yawn, Kgalagadi", "c": "Lions", "l": 144, "d": 2, "i": 5}, {"k": "g8", "t": "Juvenile leopard, Serengeti", "c": "Leopards", "l": 132, "d": 7, "i": 6}, {"k": "g4", "t": "Desert elephant dust bath", "c": "Elephants", "l": 121, "d": 4, "i": 7}, {"k": "g9", "t": "Cheetah stretch, Masai Mara", "c": "Cheetahs", "l": 109, "d": 11, "i": 8}, {"k": "g6", "t": "Kalahari lion cub", "c": "Lions", "l": 97, "d": 6, "i": 9}, {"k": "g7", "t": "Red-dusted elephant, Tsavo", "c": "Elephants", "l": 88, "d": 9, "i": 10}, {"k": "s4", "t": "Elephant drinking, Kruger", "c": "Elephants", "l": 74, "d": 12, "i": 11}];
+const strip8=[["s1", "Lion family, Masai Mara"], ["s2", "Leopard in a tree"], ["s3", "Cheetah brothers"], ["s4", "Elephant drinking, Kruger"], ["s5", "Giraffe portrait"], ["s6", "Tree-climbing lions"], ["s7", "Leopard on the move, Kruger"], ["s8", "Elephants on the run"]];
+
+// hero strip (duplicated for a seamless loop)
+const strip=strip8.map(([k,t])=>`<figure class="shot">${img(k,t)}<figcaption>${t}</figcaption></figure>`).join('');
+$('track').innerHTML=strip+strip;
+
+// featured
+const f=[{k:'f1',t:'Lion and cub, Etosha',s:'Photo by Charles J. Sharp'},{k:'f2',t:'Leopard on the lookout, Tsavo',s:'Photo by Byrdyak'},{k:'f3',t:'Cheetah after the chase',s:'Photo by Charles J. Sharp'}];
+const fc=(x,big)=>`<figure class="feat${big?' big':''}">${img(x.k,x.t)}<figcaption><span class="badge">Featured</span><h3>${x.t}</h3><p>${x.s}</p></figcaption></figure>`;
+$('fgrid').innerHTML=fc(f[0],1)+`<div class="fcol">${fc(f[1])}${fc(f[2])}</div>`;
+
+// gallery
+let liked={};try{liked=JSON.parse(localStorage.getItem('woa-likes')||'{}')}catch(e){}
+let cat='All',shown=8;
+const cats=['All','Lions','Leopards','Cheetahs','Elephants','Giraffes'];
+$('filters').innerHTML=cats.map(c=>`<button type="button" aria-pressed="${c===cat}">${c}</button>`).join('');
+const heart='<svg viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>';
+const draw=()=>{const by=$('sortby').value;
+ const list=items.filter(x=>cat==='All'||x.c===cat).map(x=>({...x,n:x.l+(liked[x.i]?1:0)})).sort((a,b)=>by==='likes'?b.n-a.n:a.d-b.d);
+ $('grid').innerHTML=list.slice(0,shown).map(x=>`<article class="card g"><div class="ph">${img(x.k,x.t)}</div><div class="meta"><b>${x.t}</b><div class="row"><span>by ${M[x.k]}</span><button class="like" type="button" data-i="${x.i}" aria-pressed="${!!liked[x.i]}" aria-label="Like ${x.t}">${heart}${x.n}</button></div></div></article>`).join('');
+ $('more').hidden=list.length<=shown;};
+draw();
+$('filters').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cat=b.textContent;shown=8;
+ for(const x of $('filters').children)x.setAttribute('aria-pressed',x===b);draw();});
+$('sortby').addEventListener('change',draw);
+$('more').addEventListener('click',()=>{shown+=8;draw();});
+$('grid').addEventListener('click',e=>{const b=e.target.closest('.like');if(!b)return;const i=b.dataset.i;liked[i]=!liked[i];
+ try{localStorage.setItem('woa-likes',JSON.stringify(liked))}catch(e){}
+ setTimeout(draw,350);b.setAttribute('aria-pressed',!!liked[i]);});
+
+// nav
+const nav=$('nav');
+const onScroll=()=>nav.classList.toggle('solid',scrollY>innerHeight-120);
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+$('menu').addEventListener('click',()=>{const o=nav.classList.toggle('open');$('menu').setAttribute('aria-expanded',o);});
+$('links').addEventListener('click',e=>{if(e.target.tagName==='A'){nav.classList.remove('open');$('menu').setAttribute('aria-expanded','false');}});
+
+// form carousel
+const sl=$('slides'),cards=[...sl.children],tabs=[...$('tabs').children],dots=[...$('dots').children];
+let cur=0;
+const go=i=>{i=Math.max(0,Math.min(cards.length-1,i));const c=cards[i];sl.scrollTo({left:c.offsetLeft-(sl.clientWidth-c.clientWidth)/2,behavior:'smooth'});};
+const mark=i=>{cur=i;cards.forEach((c,k)=>c.classList.toggle('on',k===i));tabs.forEach((t,k)=>t.setAttribute('aria-selected',k===i));dots.forEach((d,k)=>d.toggleAttribute('aria-current',k===i));};
+const near=()=>{const mid=sl.scrollLeft+sl.clientWidth/2;let b=0,d=1e9;cards.forEach((c,k)=>{const x=Math.abs(c.offsetLeft+c.clientWidth/2-mid);if(x<d){d=x;b=k;}});if(b!==cur||!cards[b].classList.contains('on'))mark(b);};
+let raf=0;sl.addEventListener('scroll',()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(near);},{passive:true});
+addEventListener('load',()=>{sl.scrollLeft=0;mark(0);});
+tabs.forEach((t,k)=>t.addEventListener('click',()=>go(k)));
+dots.forEach((d,k)=>d.addEventListener('click',()=>go(k)));
+$('prev').addEventListener('click',()=>go(cur-1));$('next').addEventListener('click',()=>go(cur+1));
+sl.addEventListener('keydown',e=>{if(e.target!==sl)return;if(e.key==='ArrowRight'){e.preventDefault();go(cur+1);}if(e.key==='ArrowLeft'){e.preventDefault();go(cur-1);}});
+$('signin').addEventListener('click',()=>{setMode(true);setTimeout(()=>go(0),500);});
+
+// upload form
+const setMode=g=>{$('mG').setAttribute('aria-pressed',g);$('mU').setAttribute('aria-pressed',!g);$('me').hidden=!g;$('emailWrap').hidden=g;if(!g){$('uploads').classList.remove('open');$('myup').setAttribute('aria-expanded','false');}};
+$('mG').addEventListener('click',()=>setMode(true));$('mU').addEventListener('click',()=>setMode(false));
+$('myup').addEventListener('click',()=>{const o=$('uploads').classList.toggle('open');$('myup').setAttribute('aria-expanded',o);});
+let picked=[];
+const show=fl=>{picked=[...fl];$('thumbs').replaceChildren(...picked.slice(0,8).map(f=>{const u=URL.createObjectURL(f);const el=document.createElement(f.type.startsWith('video')?'video':'img');el.src=u;el.alt=f.name;if(el.tagName==='VIDEO')el.muted=true;return el;}));};
+$('files').addEventListener('change',e=>show(e.target.files));
+const dz=$('drop');
+['dragenter','dragover'].forEach(t=>dz.addEventListener(t,e=>{e.preventDefault();dz.classList.add('over');}));
+['dragleave','drop'].forEach(t=>dz.addEventListener(t,e=>{e.preventDefault();dz.classList.remove('over');}));
+dz.addEventListener('drop',e=>show(e.dataTransfer.files));
+const done=(id,msg)=>{const d=$(id);d.textContent=msg;d.classList.add('show');};
+$('up').addEventListener('submit',e=>{e.preventDefault();
+ if(!picked.length)return done('upDone','Add at least one photo or video first.');
+ if(!$('ok').checked)return done('upDone','Please tick the permission box so we can share your photos.');
+ done('upDone',`Thanks! ${picked.length} file${picked.length>1?'s are':' is'} waiting for review. (Preview only: nothing was sent.)`);
+ picked=[];$('thumbs').replaceChildren();$('files').value='';$('ok').checked=false;$('where').value='';$('cap').value='';});
+$('ct').addEventListener('submit',e=>{e.preventDefault();done('ctDone','Thanks, we’ll get back to you soon. (Preview only: nothing was sent.)');e.target.reset();});
+$('ad').addEventListener('submit',e=>{e.preventDefault();done('adDone','Thanks! We’ll be in touch about promoting your business. (Preview only: nothing was sent.)');e.target.reset();});
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
